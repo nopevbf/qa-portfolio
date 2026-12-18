@@ -1,36 +1,29 @@
 import { type Locator, type Page, expect } from '@playwright/test';
 
-/**
- * Page Object for SauceDemo public login page (https://www.saucedemo.com).
- * Uses only publicly documented demo accounts provided by Sauce Labs.
- */
 export class SauceDemoLoginPage {
-  readonly page: Page;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorBanner: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private readonly page: Page) {
     this.usernameInput = page.locator('[data-test="username"]');
     this.passwordInput = page.locator('[data-test="password"]');
     this.loginButton = page.locator('[data-test="login-button"]');
     this.errorBanner = page.locator('[data-test="error"]');
   }
 
-  async goto(): Promise<void> {
+  async goto() {
     await this.page.goto('https://www.saucedemo.com/');
   }
 
-  async login(username: string, password: string): Promise<void> {
+  async login(username: string, password: string) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
   }
 
-  async expectErrorMessage(expectedSubstring: string): Promise<void> {
-    await expect(this.errorBanner).toBeVisible();
-    await expect(this.errorBanner).toContainText(expectedSubstring);
+  async expectError(text: string) {
+    await expect(this.errorBanner).toContainText(text);
   }
 }

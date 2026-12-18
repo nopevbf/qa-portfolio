@@ -11,10 +11,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-/**
- * Selenium WebDriver + JUnit 5 UI tests against SauceDemo public demo app.
- * Uses only publicly documented demo credentials and synthetic invalid inputs.
- */
 public class SauceDemoLoginTest {
     private WebDriver driver;
     private LoginPage loginPage;
@@ -35,29 +31,26 @@ public class SauceDemoLoginTest {
     }
 
     @Test
-    @DisplayName("SEL-01: Standard demo user logs in and lands on Inventory page")
-    void shouldLoginWithValidDemoCredentials() {
+    @DisplayName("SEL-01: standard user reaches inventory page")
+    void standardUserLogsIn() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
-        assertTrue(driver.getCurrentUrl().contains("inventory.html"),
-                "Expected redirect to inventory.html after valid login");
+        assertTrue(driver.getCurrentUrl().contains("inventory.html"));
     }
 
     @Test
-    @DisplayName("SEL-02: Locked-out demo user receives account lock error")
-    void shouldRejectLockedOutDemoUser() {
+    @DisplayName("SEL-02: locked-out user sees lock error")
+    void lockedOutUserIsBlocked() {
         loginPage.open();
         loginPage.login("locked_out_user", "secret_sauce");
-        assertTrue(loginPage.getErrorText().contains("Sorry, this user has been locked out."),
-                "Expected locked-out error banner");
+        assertTrue(loginPage.getErrorText().contains("Sorry, this user has been locked out."));
     }
 
     @Test
-    @DisplayName("SEL-03: Synthetic invalid credentials trigger authentication error")
-    void shouldRejectInvalidSyntheticCredentials() {
+    @DisplayName("SEL-03: invalid credentials show auth error")
+    void invalidCredentialsAreRejected() {
         loginPage.open();
         loginPage.login("synthetic_invalid_user", "invalid_pass_000");
-        assertTrue(loginPage.getErrorText().contains("Username and password do not match"),
-                "Expected invalid credentials error message");
+        assertTrue(loginPage.getErrorText().contains("Username and password do not match"));
     }
 }
