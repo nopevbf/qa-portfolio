@@ -49,7 +49,7 @@ qa-portfolio/
 
 ### 2. UI Automation
 - **Playwright (TypeScript + POM):** [`automation/playwright/`](automation/playwright/README.md) — E2E checkout & authentication tests on SauceDemo + catalog smoke tests on Demoblaze.
-- **Selenium (Java 17 + Maven + JUnit 5 + POM):** [`automation/selenium/`](automation/selenium/README.md) — Headless Chrome POM tests on SauceDemo.
+- **Selenium (Java 11+ + Maven + JUnit 5 + POM):** [`automation/selenium/`](automation/selenium/README.md) — Headless Chrome POM tests on SauceDemo.
 
 ### 3. API Testing
 - **Postman & Newman:** [`api-testing/postman/`](api-testing/postman/README.md) — Postman Collection v2.1 + Environment targeting JSONPlaceholder (`GET`, `POST`, `PUT`, `DELETE`, negative `404`, schema & latency SLA assertions).
