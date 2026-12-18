@@ -1,0 +1,14 @@
+{
+  "scenarios": {
+    "smoke": [
+      "tests/demoblaze-smoke.spec.ts"
+    ],
+    "checkout": [
+      "tests/saucedemo-checkout.spec.ts"
+    ],
+    "full": [
+      "tests/demoblaze-smoke.spec.ts",
+      "tests/saucedemo-checkout.spec.ts"
+    ]
+  }
+}

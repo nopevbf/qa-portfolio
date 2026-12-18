@@ -1,12 +1,13 @@
 {
   "name": "qa-portfolio-playwright",
-  "version": "1.0.0",
-  "description": "Playwright + TypeScript E2E automation suite (POM) targeting public demo applications (SauceDemo & Demoblaze)",
+  "version": "1.1.0",
+  "description": "Playwright + TypeScript E2E suite (POM) with sequential fail-fast scenario runner targeting public demo apps",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:saucedemo": "playwright test tests/saucedemo-checkout.spec.ts",
     "test:demoblaze": "playwright test tests/demoblaze-smoke.spec.ts",
+    "test:scenario": "node run-scenarios.js",
     "report": "playwright show-report"
   },
   "devDependencies": {

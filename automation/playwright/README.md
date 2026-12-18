@@ -1,22 +1,26 @@
-# Playwright Automation Suite (TypeScript + POM)
+# Playwright Automation (TypeScript + POM)
 
-End-to-end UI automation built with **Playwright** and **TypeScript** using the **Page Object Model (POM)** pattern against public demo web applications:
+UI tests for public demo apps using Page Object Model and a sequential fail-fast scenario runner (`run-scenarios.js` + `scenarios.json`):
 
-- **SauceDemo** (`https://www.saucedemo.com`) — Login (positive, locked-out, invalid) & full synthetic checkout flow
-- **Demoblaze** (`https://www.demoblaze.com`) — Catalog smoke & category filtering checks
+- **SauceDemo** (`https://www.saucedemo.com`) — Valid login, locked-out account, invalid credentials, and synthetic checkout.
+- **Demoblaze** (`https://www.demoblaze.com`) — Catalog render and `Monitors` category filter smoke checks.
 
-> Related full tutorial repository: [Playwright-Tutorial-Indo](https://github.com/nopevbf/Playwright-Tutorial-Indo)
-
-## Quick Start
+## Run Tests
 
 ```bash
 cd automation/playwright
 npm install
 npx playwright install chromium
+
+# Full suite (parallel)
 npm test
+
+# Sequential fail-fast scenario runner
+npm run test:scenario full
+npm run test:scenario checkout -- --headed
 ```
 
-## View HTML Report
+## HTML Report
 
 ```bash
 npm run report

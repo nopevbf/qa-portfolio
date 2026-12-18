@@ -1,0 +1,748 @@
+{
+  "schema": "graphify-v1",
+  "generated_at": "2026-12-18",
+  "node_count": 54,
+  "edge_count": 54,
+  "communities": {
+    "AI & LLM Evaluation": [
+      "ai-testing/evaluation-results/evaluation-scores.csv",
+      "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "ai-testing/evaluation-scenarios/llm-rlhf-sxs-scenarios.md"
+    ],
+    "API Testing (Postman/Newman)": [
+      "api-testing/postman/README.md",
+      "api-testing/postman/demo-api.postman_environment.json",
+      "api-testing/postman/jsonplaceholder-demo-api.postman_collection.json"
+    ],
+    "CI/CD Pipelines": [
+      ".github/workflows/ai-pr-review.yml",
+      ".github/workflows/qa-automation-ci.yml"
+    ],
+    "Manual Testing & ISTQB Docs": [
+      "manual-testing/bug-reports/Bug Tracking [Online Store].pdf",
+      "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "manual-testing/bug-reports/BugReport_OnlineStore_SQA_Firman Aji Prasetyo.xlsx",
+      "manual-testing/test-cases/TestCase_Camera.md",
+      "manual-testing/test-cases/TestCase_Camera_SQA_Firman Aji Prasetyo.xlsx",
+      "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "manual-testing/test-cases/Testcase [Camera].pdf",
+      "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "manual-testing/test-plans/TestPlan_DepositRefund_MultiRole_Sanitized.md",
+      "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md"
+    ],
+    "Performance Testing (JMeter)": [
+      "performance-testing/jmeter/README.md",
+      "performance-testing/jmeter/jsonplaceholder-load-test.jmx"
+    ],
+    "Root & Release Metadata": [
+      ".gitignore",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION"
+    ],
+    "UI Automation (Playwright & Selenium)": [
+      "automation/playwright/README.md",
+      "automation/playwright/package.json",
+      "automation/playwright/pages/SauceDemoInventoryPage.ts",
+      "automation/playwright/pages/SauceDemoLoginPage.ts",
+      "automation/playwright/playwright.config.ts",
+      "automation/playwright/run-scenarios.js",
+      "automation/playwright/scenarios.json",
+      "automation/playwright/tests/demoblaze-smoke.spec.ts",
+      "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "automation/selenium/README.md",
+      "automation/selenium/pom.xml",
+      "automation/selenium/src/test/java/com/qa/portfolio/pages/LoginPage.java",
+      "automation/selenium/src/test/java/com/qa/portfolio/tests/SauceDemoLoginTest.java"
+    ],
+    "Visual Bug Evidence": [
+      "evidence/README.md",
+      "evidence/bug-reports/1.png",
+      "evidence/bug-reports/10.png",
+      "evidence/bug-reports/11.png",
+      "evidence/bug-reports/12.png",
+      "evidence/bug-reports/13.png",
+      "evidence/bug-reports/14.png",
+      "evidence/bug-reports/15.png",
+      "evidence/bug-reports/16.png",
+      "evidence/bug-reports/2.png",
+      "evidence/bug-reports/3.gif",
+      "evidence/bug-reports/4.png",
+      "evidence/bug-reports/5.png",
+      "evidence/bug-reports/6.png",
+      "evidence/bug-reports/7.png",
+      "evidence/bug-reports/8.gif",
+      "evidence/bug-reports/9.png"
+    ]
+  },
+  "top_hubs": [
+    {
+      "id": "evidence/README.md",
+      "in_degree": 3,
+      "out_degree": 17,
+      "total_degree": 20,
+      "community": "Visual Bug Evidence"
+    },
+    {
+      "id": "README.md",
+      "in_degree": 0,
+      "out_degree": 19,
+      "total_degree": 19,
+      "community": "Root & Release Metadata"
+    },
+    {
+      "id": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "in_degree": 2,
+      "out_degree": 4,
+      "total_degree": 6,
+      "community": "Manual Testing & ISTQB Docs"
+    },
+    {
+      "id": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "in_degree": 2,
+      "out_degree": 4,
+      "total_degree": 6,
+      "community": "Manual Testing & ISTQB Docs"
+    },
+    {
+      "id": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "in_degree": 4,
+      "out_degree": 0,
+      "total_degree": 4,
+      "community": "Manual Testing & ISTQB Docs"
+    },
+    {
+      "id": ".github/workflows/qa-automation-ci.yml",
+      "in_degree": 1,
+      "out_degree": 2,
+      "total_degree": 3,
+      "community": "CI/CD Pipelines"
+    },
+    {
+      "id": "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "total_degree": 3,
+      "community": "AI & LLM Evaluation"
+    },
+    {
+      "id": "automation/playwright/scenarios.json",
+      "in_degree": 1,
+      "out_degree": 2,
+      "total_degree": 3,
+      "community": "UI Automation (Playwright & Selenium)"
+    },
+    {
+      "id": "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "in_degree": 1,
+      "out_degree": 2,
+      "total_degree": 3,
+      "community": "UI Automation (Playwright & Selenium)"
+    },
+    {
+      "id": "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "total_degree": 3,
+      "community": "Manual Testing & ISTQB Docs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": ".github/workflows/ai-pr-review.yml",
+      "type": "yml",
+      "community": "CI/CD Pipelines",
+      "bytes": 3854
+    },
+    {
+      "id": ".github/workflows/qa-automation-ci.yml",
+      "type": "yml",
+      "community": "CI/CD Pipelines",
+      "bytes": 1566
+    },
+    {
+      "id": ".gitignore",
+      "type": "file",
+      "community": "Root & Release Metadata",
+      "bytes": 397
+    },
+    {
+      "id": "ai-testing/evaluation-results/evaluation-scores.csv",
+      "type": "csv",
+      "community": "AI & LLM Evaluation",
+      "bytes": 1426
+    },
+    {
+      "id": "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "type": "md",
+      "community": "AI & LLM Evaluation",
+      "bytes": 1835
+    },
+    {
+      "id": "ai-testing/evaluation-scenarios/llm-rlhf-sxs-scenarios.md",
+      "type": "md",
+      "community": "AI & LLM Evaluation",
+      "bytes": 3050
+    },
+    {
+      "id": "api-testing/postman/demo-api.postman_environment.json",
+      "type": "json",
+      "community": "API Testing (Postman/Newman)",
+      "bytes": 293
+    },
+    {
+      "id": "api-testing/postman/jsonplaceholder-demo-api.postman_collection.json",
+      "type": "json",
+      "community": "API Testing (Postman/Newman)",
+      "bytes": 5468
+    },
+    {
+      "id": "api-testing/postman/README.md",
+      "type": "md",
+      "community": "API Testing (Postman/Newman)",
+      "bytes": 920
+    },
+    {
+      "id": "automation/playwright/package.json",
+      "type": "json",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 639
+    },
+    {
+      "id": "automation/playwright/pages/SauceDemoInventoryPage.ts",
+      "type": "ts",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 807
+    },
+    {
+      "id": "automation/playwright/pages/SauceDemoLoginPage.ts",
+      "type": "ts",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 906
+    },
+    {
+      "id": "automation/playwright/playwright.config.ts",
+      "type": "ts",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 617
+    },
+    {
+      "id": "automation/playwright/README.md",
+      "type": "md",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 705
+    },
+    {
+      "id": "automation/playwright/run-scenarios.js",
+      "type": "js",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 2032
+    },
+    {
+      "id": "automation/playwright/scenarios.json",
+      "type": "json",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 251
+    },
+    {
+      "id": "automation/playwright/tests/demoblaze-smoke.spec.ts",
+      "type": "ts",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 808
+    },
+    {
+      "id": "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "type": "ts",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 1919
+    },
+    {
+      "id": "automation/selenium/pom.xml",
+      "type": "xml",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 1480
+    },
+    {
+      "id": "automation/selenium/README.md",
+      "type": "md",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 540
+    },
+    {
+      "id": "automation/selenium/src/test/java/com/qa/portfolio/pages/LoginPage.java",
+      "type": "java",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 1390
+    },
+    {
+      "id": "automation/selenium/src/test/java/com/qa/portfolio/tests/SauceDemoLoginTest.java",
+      "type": "java",
+      "community": "UI Automation (Playwright & Selenium)",
+      "bytes": 1789
+    },
+    {
+      "id": "CHANGELOG.md",
+      "type": "md",
+      "community": "Root & Release Metadata",
+      "bytes": 1778
+    },
+    {
+      "id": "evidence/bug-reports/1.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 1181150
+    },
+    {
+      "id": "evidence/bug-reports/10.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 798747
+    },
+    {
+      "id": "evidence/bug-reports/11.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 608475
+    },
+    {
+      "id": "evidence/bug-reports/12.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 539437
+    },
+    {
+      "id": "evidence/bug-reports/13.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 637550
+    },
+    {
+      "id": "evidence/bug-reports/14.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 258454
+    },
+    {
+      "id": "evidence/bug-reports/15.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 483818
+    },
+    {
+      "id": "evidence/bug-reports/16.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 1077216
+    },
+    {
+      "id": "evidence/bug-reports/2.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 439736
+    },
+    {
+      "id": "evidence/bug-reports/3.gif",
+      "type": "gif",
+      "community": "Visual Bug Evidence",
+      "bytes": 6683131
+    },
+    {
+      "id": "evidence/bug-reports/4.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 346448
+    },
+    {
+      "id": "evidence/bug-reports/5.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 347659
+    },
+    {
+      "id": "evidence/bug-reports/6.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 276761
+    },
+    {
+      "id": "evidence/bug-reports/7.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 345235
+    },
+    {
+      "id": "evidence/bug-reports/8.gif",
+      "type": "gif",
+      "community": "Visual Bug Evidence",
+      "bytes": 2456379
+    },
+    {
+      "id": "evidence/bug-reports/9.png",
+      "type": "png",
+      "community": "Visual Bug Evidence",
+      "bytes": 290262
+    },
+    {
+      "id": "evidence/README.md",
+      "type": "md",
+      "community": "Visual Bug Evidence",
+      "bytes": 1804
+    },
+    {
+      "id": "manual-testing/bug-reports/Bug Tracking [Online Store].pdf",
+      "type": "pdf",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 92417
+    },
+    {
+      "id": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 24464
+    },
+    {
+      "id": "manual-testing/bug-reports/BugReport_OnlineStore_SQA_Firman Aji Prasetyo.xlsx",
+      "type": "xlsx",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 18024
+    },
+    {
+      "id": "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 8190
+    },
+    {
+      "id": "manual-testing/test-cases/Testcase [Camera].pdf",
+      "type": "pdf",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 145305
+    },
+    {
+      "id": "manual-testing/test-cases/TestCase_Camera.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 20872
+    },
+    {
+      "id": "manual-testing/test-cases/TestCase_Camera_SQA_Firman Aji Prasetyo.xlsx",
+      "type": "xlsx",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 15736
+    },
+    {
+      "id": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 2951
+    },
+    {
+      "id": "manual-testing/test-plans/TestPlan_DepositRefund_MultiRole_Sanitized.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 2945
+    },
+    {
+      "id": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "type": "md",
+      "community": "Manual Testing & ISTQB Docs",
+      "bytes": 3167
+    },
+    {
+      "id": "performance-testing/jmeter/jsonplaceholder-load-test.jmx",
+      "type": "jmx",
+      "community": "Performance Testing (JMeter)",
+      "bytes": 4264
+    },
+    {
+      "id": "performance-testing/jmeter/README.md",
+      "type": "md",
+      "community": "Performance Testing (JMeter)",
+      "bytes": 1188
+    },
+    {
+      "id": "README.md",
+      "type": "md",
+      "community": "Root & Release Metadata",
+      "bytes": 5978
+    },
+    {
+      "id": "VERSION",
+      "type": "file",
+      "community": "Root & Release Metadata",
+      "bytes": 6
+    }
+  ],
+  "edges": [
+    {
+      "source": ".github/workflows/qa-automation-ci.yml",
+      "target": "api-testing/postman/jsonplaceholder-demo-api.postman_collection.json",
+      "relation": "executes"
+    },
+    {
+      "source": ".github/workflows/qa-automation-ci.yml",
+      "target": "api-testing/postman/demo-api.postman_environment.json",
+      "relation": "executes"
+    },
+    {
+      "source": "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "target": "ai-testing/evaluation-scenarios/llm-rlhf-sxs-scenarios.md",
+      "relation": "references"
+    },
+    {
+      "source": "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "target": "ai-testing/evaluation-results/evaluation-scores.csv",
+      "relation": "references"
+    },
+    {
+      "source": "automation/playwright/run-scenarios.js",
+      "target": "automation/playwright/scenarios.json",
+      "relation": "reads_config"
+    },
+    {
+      "source": "automation/playwright/scenarios.json",
+      "target": "automation/playwright/tests/demoblaze-smoke.spec.ts",
+      "relation": "orchestrates"
+    },
+    {
+      "source": "automation/playwright/scenarios.json",
+      "target": "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "relation": "orchestrates"
+    },
+    {
+      "source": "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "target": "automation/playwright/pages/SauceDemoLoginPage.ts",
+      "relation": "imports"
+    },
+    {
+      "source": "automation/playwright/tests/saucedemo-checkout.spec.ts",
+      "target": "automation/playwright/pages/SauceDemoInventoryPage.ts",
+      "relation": "imports"
+    },
+    {
+      "source": "automation/selenium/src/test/java/com/qa/portfolio/tests/SauceDemoLoginTest.java",
+      "target": "automation/selenium/src/test/java/com/qa/portfolio/pages/LoginPage.java",
+      "relation": "imports"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/1.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/2.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/3.gif",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/4.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/5.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/6.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/7.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/8.gif",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/9.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/10.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/11.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/12.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/13.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/14.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/15.png",
+      "relation": "references"
+    },
+    {
+      "source": "evidence/README.md",
+      "target": "evidence/bug-reports/16.png",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "target": "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "target": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "target": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "target": "evidence/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "target": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "target": "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "target": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "relation": "references"
+    },
+    {
+      "source": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "target": "evidence/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "CHANGELOG.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-plans/TestPlan_Demoblaze_ECommerce.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-plans/TestPlan_DepositRefund_MultiRole_Sanitized.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-cases/Test_Case_Demoblaze_Checkout_ISTQB.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-cases/TestCase_Camera.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-cases/Testcase [Camera].pdf",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/bug-reports/BugReport_OnlineStore.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/bug-reports/Bug Tracking [Online Store].pdf",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "evidence/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "manual-testing/test-summary-reports/TestSummaryReport_Demoblaze_v1.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "automation/playwright/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "automation/selenium/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "api-testing/postman/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "performance-testing/jmeter/README.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "ai-testing/evaluation-scenarios/llm-rlhf-sxs-scenarios.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "ai-testing/evaluation-results/llm-sxs-evaluation-report.md",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": "ai-testing/evaluation-results/evaluation-scores.csv",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": ".github/workflows/qa-automation-ci.yml",
+      "relation": "references"
+    },
+    {
+      "source": "README.md",
+      "target": ".github/workflows/ai-pr-review.yml",
+      "relation": "references"
+    }
+  ]
+}
