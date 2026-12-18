@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*
+
+# Node & Playwright
+node_modules/
+automation/playwright/playwright-report/
+automation/playwright/test-results/
+automation/playwright/blob-report/
+
+# Java / Maven
+automation/selenium/target/
+
+# JMeter generated run outputs
+performance-testing/jmeter/*.jtl
+performance-testing/jmeter/html-report/
+
+# Secrets & local env
+.env
+.env.*
+*.key
+*.pem

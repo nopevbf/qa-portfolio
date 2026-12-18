@@ -1,0 +1,180 @@
+{
+  "info": {
+    "_postman_id": "d84c9b2e-7e12-4a2b-8f91-0c8f32e1a101",
+    "name": "QA Portfolio - JSONPlaceholder Demo API Suite",
+    "description": "Automated REST API test collection using public demo API (JSONPlaceholder) and synthetic test data. Covers CRUD lifecycle, schema validation, SLA latency checks, and negative testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Posts (Contract & SLA Check)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is under 1500ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+              "});",
+              "",
+              "pm.test('Response is a non-empty array with expected schema', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+              "    pm.expect(jsonData[0]).to.have.all.keys('userId', 'id', 'title', 'body');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts"]
+        }
+      }
+    },
+    {
+      "name": "POST Create Synthetic Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Created resource echoes synthetic payload', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.title).to.eql('QA Synthetic Post Title');",
+              "    pm.expect(body.userId).to.eql(1);",
+              "    pm.expect(body.id).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA Synthetic Post Title\",\n  \"body\": \"Automated portfolio API test payload with synthetic data.\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Existing Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Updated title matches synthetic request', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.title).to.eql('Updated Synthetic QA Title');",
+              "    pm.expect(body.id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated Synthetic QA Title\",\n  \"body\": \"Updated synthetic body content for PUT verification.\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Post Resource",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts", "1"]
+        }
+      }
+    },
+    {
+      "name": "GET Non-Existent Post (Negative 404 Check)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Response body is empty object', function () {",
+              "    pm.expect(pm.response.json()).to.eql({});",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/999999",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts", "999999"]
+        }
+      }
+    }
+  ]
+}

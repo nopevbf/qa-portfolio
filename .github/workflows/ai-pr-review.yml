@@ -1,0 +1,117 @@
+name: AI PR Review (ISTQB-Based - Gemini)
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ai-review:
+    name: AI Code & QA Review (Gemini)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: ${{ secrets.GEMINI_API_KEY != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Gemini SDK
+        run: npm install --no-save @google/generative-ai
+
+      - name: Extract PR Diff
+        run: |
+          git fetch origin ${{ github.base_ref }}
+          git diff origin/${{ github.base_ref }}...HEAD -- '*.js' '*.ts' '*.java' '*.json' '*.yml' | head -c 8000 > /tmp/pr_diff.txt
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | head -50 | tr '\n' ', ')
+          echo "CHANGED_FILES=$CHANGED_FILES" >> "$GITHUB_ENV"
+
+      - name: Run ISTQB-Based AI Review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_BRANCH: ${{ github.base_ref }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          node << 'EOF'
+          const { GoogleGenerativeAI } = require("@google/generative-ai");
+          const fs = require("fs");
+
+          const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+          const diff = fs.readFileSync("/tmp/pr_diff.txt", "utf8");
+
+          const prompt = [
+            "You are a Senior Software QA Engineer and Code Reviewer experienced in ISTQB standards, STLC methodology, and test automation best practices.",
+            "",
+            "## PR Context",
+            "- Title: " + (process.env.PR_TITLE || "N/A"),
+            "- Author: " + (process.env.PR_AUTHOR || "N/A"),
+            "- Branch: " + (process.env.HEAD_BRANCH || "?") + " -> " + (process.env.BASE_BRANCH || "main"),
+            "- Changed Files: " + (process.env.CHANGED_FILES || "N/A"),
+            "- Description: " + (process.env.PR_BODY || "(no description provided)"),
+            "",
+            "## Code Diff",
+            "```diff",
+            (diff || "(empty diff or non-code files only)"),
+            "```",
+            "",
+            "Review this PR in clean GitHub Markdown covering:",
+            "### 1. Summary of Changes",
+            "### 2. Test Coverage (ISTQB: Happy Path, Negative, BVA, Edge Cases)",
+            "### 3. Code & Automation Quality (Selectors, Waits, Error Handling)",
+            "### 4. Security & Synthetic Data Hygiene (No hardcoded secrets or real PII)",
+            "### 5. Verdict (Overall Risk, Status, Blocking Issues, Non-Blocking Suggestions)"
+          ].join("\n");
+
+          async function callWithRetry(modelName, maxRetries = 3) {
+            let lastErr;
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+              try {
+                const model = genAI.getGenerativeModel({ model: modelName });
+                const result = await model.generateContent(prompt);
+                return result.response.text();
+              } catch (err) {
+                lastErr = err;
+                if (attempt < maxRetries) {
+                  await new Promise((r) => setTimeout(r, attempt * 10000));
+                }
+              }
+            }
+            throw lastErr;
+          }
+
+          (async () => {
+            try {
+              const review = await callWithRetry("gemini-2.5-flash", 3);
+              const comment = "## AI Code & QA Review (ISTQB-Based)\n\n> _Automated quality gate powered by Gemini. Complements human review._\n\n" + review;
+              fs.writeFileSync("/tmp/review_comment.txt", comment);
+            } catch (err) {
+              fs.writeFileSync("/tmp/review_comment.txt", "## AI Code & QA Review\n\n> Automated review skipped due to transient API error.");
+              process.exit(0);
+            }
+          })();
+          EOF
+
+      - name: Post PR Review Comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body-file /tmp/review_comment.txt

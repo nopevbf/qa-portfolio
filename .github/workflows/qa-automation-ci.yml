@@ -1,0 +1,59 @@
+name: QA Automation CI (Playwright & Postman/Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests-newman:
+    name: API Tests (Postman / Newman)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Postman Collection via Newman
+        run: |
+          npx --yes newman run api-testing/postman/jsonplaceholder-demo-api.postman_collection.json \
+            -e api-testing/postman/demo-api.postman_environment.json \
+            --reporters cli
+
+  e2e-tests-playwright:
+    name: E2E UI Tests (Playwright Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright dependencies
+        working-directory: automation/playwright
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E suite
+        working-directory: automation/playwright
+        run: npm test
+
+      - name: Upload Playwright HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-html-report
+          path: automation/playwright/playwright-report/
+          retention-days: 14
