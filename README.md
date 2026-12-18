@@ -65,6 +65,7 @@ qa-portfolio/
 
 | Repo | Focus | Stack |
 |---|---|---|
+| [Dparagon-Back-Deposit-Playwright](https://github.com/nopevbf/Dparagon-Back-Deposit-Playwright) | Multi-Role E2E Automation | TypeScript, Playwright |
 | [Playwright-Tutorial-Indo](https://github.com/nopevbf/Playwright-Tutorial-Indo) | Web UI Automation | TypeScript, Playwright |
 | [Selenium-UI-Testing-Java](https://github.com/nopevbf/Selenium-UI-Testing-Java) | Web UI Automation | Java, Selenium, Maven |
 | [Robotframework-Basic](https://github.com/nopevbf/Robotframework-Basic) | Keyword-Driven Tests | Python, Robot Framework |
